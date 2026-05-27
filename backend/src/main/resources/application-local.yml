@@ -1,0 +1,9 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/cee_pathshala_local
+
+app:
+  jwt:
+    secret: local-dev-secret-change-this-later
+    expiration-ms: 86400000
