@@ -1,9 +1,10 @@
 spring:
   data:
     mongodb:
-      uri: mongodb://localhost:27017/cee_pathshala_local
+      uri: mongodb://localhost:27017
+      database: cee_pathshala_local
 
 app:
   jwt:
-    secret: local-dev-secret-change-this-later
+    secret: local-dev-secret-change-this-later-must-be-at-least-32-characters
     expiration-ms: 86400000
