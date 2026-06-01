@@ -5,4 +5,10 @@ export const endpoints = {
   admin: {
     students: '/api/admin/students',
   },
+  studentDashboard: {
+    me: '/api/dashboard/student/me',
+  },
+  subjects: {
+    list: '/api/subjects',
+  },
 };

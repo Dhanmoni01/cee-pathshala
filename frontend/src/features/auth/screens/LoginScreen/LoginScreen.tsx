@@ -2,10 +2,16 @@ import React, { useState } from 'react';
 import { Alert, Image } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-// import { Images } from '../../../constants/images';
+import { Images } from '../../../../constants/images';
 import { Screens } from '../../../../navigation/navigation';
 import { RootStackParamList } from '../../../../navigation/AppNavigator';
-import { authService } from '../../authService';
+
+import { useAppDispatch, useAppSelector } from '../../../../store/hooks';
+import { loginUser } from '../../store/authSlice';
+import {
+  selectAuthError,
+  selectAuthLoading,
+} from '../../store/authSelectors';
 
 import {
   Container,
@@ -36,46 +42,49 @@ type LoginScreenProps = NativeStackScreenProps<
 >;
 
 const LoginScreen = ({ navigation }: LoginScreenProps) => {
+  const dispatch = useAppDispatch();
+
+  const isLoading = useAppSelector(selectAuthLoading);
+  const authError = useAppSelector(selectAuthError);
+
   const [phone, setPhone] = useState('9999999999');
   const [password, setPassword] = useState('admin123');
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
 
   const handleLogin = async () => {
-    try {
-      setErrorMessage('');
+    if (!phone.trim()) {
+      Alert.alert('Validation error', 'Phone number is required');
+      return;
+    }
 
-      if (!phone.trim()) {
-        setErrorMessage('Phone number is required');
-        return;
-      }
+    if (!password.trim()) {
+      Alert.alert('Validation error', 'Password is required');
+      return;
+    }
 
-      if (!password.trim()) {
-        setErrorMessage('Password is required');
-        return;
-      }
-
-      setIsLoading(true);
-
-      const loginResponse = await authService.login({
+    const result = await dispatch(
+      loginUser({
         phone: phone.trim(),
         password,
-      });
+      }),
+    );
 
-      if (loginResponse.user.role === 'ADMIN') {
+    if (loginUser.fulfilled.match(result)) {
+      const loggedInUser = result.payload.user;
+
+      if (loggedInUser.role === 'ADMIN') {
         navigation.replace(Screens.ADMIN_HOME_SCREEN);
         return;
       }
 
-      navigation.replace(Screens.STUDENT_HOME_SCREEN);
-    } catch (error: any) {
-      const backendMessage =
-        error?.response?.data?.message || 'Unable to login. Please try again.';
+      navigation.replace(Screens.STUDENT_TABS);
+      return;
+    }
 
-      setErrorMessage(backendMessage);
-      Alert.alert('Login failed', backendMessage);
-    } finally {
-      setIsLoading(false);
+    if (loginUser.rejected.match(result)) {
+      Alert.alert(
+        'Login failed',
+        result.payload || 'Unable to login. Please try again.',
+      );
     }
   };
 
@@ -120,7 +129,7 @@ const LoginScreen = ({ navigation }: LoginScreenProps) => {
             </InputWrapper>
           </InputGroup>
 
-          {!!errorMessage && <ErrorText>{errorMessage}</ErrorText>}
+          {!!authError && <ErrorText>{authError}</ErrorText>}
 
           <LoginButton
             onPress={handleLogin}
@@ -130,6 +139,7 @@ const LoginScreen = ({ navigation }: LoginScreenProps) => {
             <LoginButtonText>
               {isLoading ? 'Logging in...' : 'Login'}
             </LoginButtonText>
+
             {!isLoading && <ButtonArrow>→</ButtonArrow>}
           </LoginButton>
 

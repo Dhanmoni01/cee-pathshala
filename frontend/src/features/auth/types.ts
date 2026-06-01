@@ -21,3 +21,11 @@ export type LoginResponse = {
   expiresInSeconds: number;
   user: LoggedInUser;
 };
+
+export type AuthState = {
+    token: string | null;
+    user: LoggedInUser | null;
+    isAuthenticated: boolean;
+    isLoading: boolean;
+    error: string | null;
+}

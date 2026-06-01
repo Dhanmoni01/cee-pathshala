@@ -18,4 +18,8 @@ export const storageService = {
   async clear(): Promise<void> {
     await AsyncStorage.clear();
   },
+
+ removeItems: async (keys: string[]): Promise<void> => {
+    await Promise.all(keys.map(key => AsyncStorage.removeItem(key)));
+  },
 };
