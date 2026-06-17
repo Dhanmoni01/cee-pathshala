@@ -14,11 +14,23 @@ import {
   selectLoggedInUser,
 } from '../features/auth/store/authSelectors';
 import { Colors } from '../constants/colors';
+import ChapterDetailsScreen from '../features/chapters/screens/ChapterDetailsScreen/ChapterDetailsScreen';
+import ChaptersScreen from '../features/chapters/screens/ChaptersScreen/ChaptersScreen';
 
 export type RootStackParamList = {
   [Screens.LOGIN_SCREEN]: undefined;
   [Screens.STUDENT_TABS]: undefined;
   [Screens.ADMIN_HOME_SCREEN]: undefined;
+  [Screens.CHAPTERS_SCREEN]: {
+    subjectId: string;
+    subjectName: string;
+  };
+  [Screens.CHAPTER_DETAILS_SCREEN]: {
+    subjectId: string;
+    subjectName: string;
+    chapterId: string;
+    chapterName: string;
+  };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -76,6 +88,15 @@ const AppNavigator = () => {
         name={Screens.ADMIN_HOME_SCREEN}
         component={AdminHomeScreen}
       />
+      <Stack.Screen
+  name={Screens.CHAPTERS_SCREEN}
+  component={ChaptersScreen}
+/>
+
+<Stack.Screen
+  name={Screens.CHAPTER_DETAILS_SCREEN}
+  component={ChapterDetailsScreen}
+/>
     </Stack.Navigator>
   );
 };

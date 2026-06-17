@@ -25,6 +25,7 @@ export const Colors = {
 
   blueLight: '#DDEEFF',
   greyIconBg: '#F1F1F4',
+  purpleLight: '#E8E7FF',
 
   progressTrack: '#E9E9EE',
 };
